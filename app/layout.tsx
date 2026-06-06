@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,15 +20,31 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>
+        <div className="flex items-center gap-4"> 
+          <Image 
+            src="/dziad_ufolud.jpg"
+            alt="dziad ufolud"
+            width={100}
+            height={100}
+          />
+          <h1 className="mb-4 text-4xl font-bold tracking-tight">
+            Next.js CRUD App
+          </h1>
+        </div>
+        <hr/>
+        <p>&nbsp;</p>
+        
+        {children}
+        
+        <p>&nbsp;</p>
+        <p>Created by Jakub Butkiewicz</p>
+      </body>
     </html>
   );
 }
